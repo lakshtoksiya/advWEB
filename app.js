@@ -823,6 +823,14 @@
 
     document.getElementById("open-disclaimer-btn")?.addEventListener("click", openDisclaimerModal);
     document.getElementById("footer-disclaimer-btn")?.addEventListener("click", openDisclaimerModal);
+    document.getElementById("mobile-wa-btn")?.addEventListener("click", () => {
+      const mobileNav = document.getElementById("mobile-nav");
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      if (mobileNav) mobileNav.hidden = true;
+      mobileBtn?.setAttribute("aria-expanded", "false");
+      openWhatsAppModal();
+    });
+
     document.getElementById("floating-wa-btn")?.addEventListener("click", () => openWhatsAppModal());
 
     // Dismissible floating WhatsApp greeting bubble

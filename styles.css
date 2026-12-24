@@ -8013,3 +8013,218 @@ html.is-single-route[data-active-section="credentials"] .single-route-back:hover
     font-size: 12px;
   }
 }
+
+
+/* =================================================================
+   MOBILE FULL-WIDTH DROPDOWN DRAWER + WHATSAPP BUBBLE ALIGNMENT
+   + SLIGHTLY GREEN CALL & WHATSAPP FLOATING BUTTONS
+   ================================================================= */
+
+/* Wrap WhatsApp button so the greeting bubble ALWAYS sits beside it */
+.fab-wa-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.wa-prompt-bubble {
+  right: calc(100% + 12px) !important;
+  bottom: 50% !important;
+  transform: translateY(50%) !important;
+  animation: waBubbleSideIn 0.4s var(--ease-soft) both !important;
+}
+
+@keyframes waBubbleSideIn {
+  from {
+    opacity: 0;
+    transform: translateY(50%) translateX(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(50%) translateX(0) scale(1);
+  }
+}
+
+/* Slightly green theme for BOTH floating Call and WhatsApp buttons */
+.fab--call,
+#floating-call-btn {
+  background: linear-gradient(135deg, #13442b 0%, #1d6b42 100%) !important;
+  border: 1px solid rgba(37, 211, 102, 0.48) !important;
+  color: #ccf8de !important;
+  box-shadow: 0 10px 24px rgba(13, 62, 36, 0.42) !important;
+}
+
+.fab--call:hover,
+#floating-call-btn:hover {
+  background: linear-gradient(135deg, #195a38 0%, #248551 100%) !important;
+  color: #ffffff !important;
+}
+
+.fab--whatsapp,
+#floating-wa-btn {
+  background: linear-gradient(135deg, #188c44 0%, #25d366 100%) !important;
+  border: 1px solid rgba(110, 240, 158, 0.5) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 26px rgba(24, 140, 68, 0.42) !important;
+}
+
+.fab--whatsapp:hover,
+#floating-wa-btn:hover {
+  background: linear-gradient(135deg, #1aa34f 0%, #2ae06d 100%) !important;
+}
+
+/* Full-width, clean mobile dropdown menu (fixes half-screen clipping) */
+@media (max-width: 900px) {
+  .site-header .container {
+    width: 100%;
+    padding-inline: 18px;
+  }
+
+  .header__inner {
+    height: 76px;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .mobile-toggle {
+    display: flex !important;
+    margin-left: auto;
+    position: relative;
+    z-index: 1002;
+  }
+
+  .mobile-toggle span {
+    background: #f3ede0 !important;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  .mobile-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .mobile-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  .mobile-nav {
+    position: fixed !important;
+    top: 76px !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-height: calc(100vh - 76px) !important;
+    overflow-y: auto !important;
+    z-index: 1001 !important;
+    padding: 12px 20px 26px !important;
+    background: rgba(11, 11, 12, 0.98) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(212, 177, 95, 0.28) !important;
+    border-bottom: 1px solid rgba(212, 177, 95, 0.32) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  .mobile-nav[hidden] {
+    display: none !important;
+  }
+
+  .mobile-nav__links {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-nav__link {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 2px !important;
+    font-family: var(--font-sans);
+    font-size: 13.5px !important;
+    font-weight: 500;
+    letter-spacing: 0.08em !important;
+    text-transform: none !important;
+    color: #f3ede0 !important;
+    border-bottom: 1px solid rgba(243, 237, 224, 0.09);
+  }
+
+  .mobile-nav__link::after {
+    content: "›";
+    font-size: 18px;
+    color: #d4b15f;
+    line-height: 1;
+  }
+
+  .mobile-nav__link:last-child {
+    border-bottom: 0;
+  }
+
+  .mobile-nav__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(212, 177, 95, 0.22);
+  }
+
+  .mobile-nav__meta {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: rgba(243, 237, 224, 0.72);
+    padding: 2px 0;
+  }
+
+  .mobile-nav__cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .mobile-nav__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .mobile-nav__btn--call {
+    background: linear-gradient(135deg, #13442b 0%, #1d6b42 100%);
+    border-color: rgba(37, 211, 102, 0.45);
+    color: #e2fce9;
+  }
+
+  .mobile-nav__btn--wa {
+    background: linear-gradient(135deg, #188c44 0%, #25d366 100%);
+    color: #ffffff;
+  }
+
+  .mobile-nav__replay {
+    width: 100%;
+    color: #e6c675 !important;
+    border-color: rgba(212, 177, 95, 0.4) !important;
+    padding: 11px 16px !important;
+    border-radius: 10px;
+  }
+
+  .wa-prompt-bubble {
+    max-width: calc(100vw - 88px);
+    padding: 8px 10px 8px 13px;
+  }
+
+  .wa-prompt-bubble__text {
+    font-size: 11.8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
