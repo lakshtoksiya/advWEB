@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171614"/>
+      <stop offset="100%" stop-color="#09090a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3d77f"/>
+      <stop offset="50%" stop-color="#c9a453"/>
+      <stop offset="100%" stop-color="#9e7a2b"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bg)" stroke="url(#gold)" stroke-width="6"/>
+  <rect x="14" y="14" width="100" height="100" rx="18" fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-opacity="0.45"/>
+  <text x="64" y="81" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" fill="url(#gold)" letter-spacing="-2">DT.</text>
+</svg>
