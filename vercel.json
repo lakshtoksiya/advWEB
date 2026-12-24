@@ -1,0 +1,15 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/chronicle", "destination": "/index.html" },
+    { "source": "/lok-adalat", "destination": "/index.html" },
+    { "source": "/marriages", "destination": "/index.html" },
+    { "source": "/licenses-degrees", "destination": "/index.html" },
+    { "source": "/credentials", "destination": "/index.html" },
+    { "source": "/practice-areas", "destination": "/index.html" },
+    { "source": "/chambers", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/admin.html" }
+  ]
+}

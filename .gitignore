@@ -1,0 +1,12 @@
+# Dependencies (not required to run the site)
+node_modules/
+
+# Local admin passcode hash & private client enquiries — NEVER commit to GitHub
+admin-config.json
+enquiries.json
+
+# Temporary / OS files
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

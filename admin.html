@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — Adv. Divya Toksiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+
+<body>
+
+  <!-- ================================================================
+       LOGIN GATE
+       ================================================================ -->
+  <div id="login-screen" class="login-screen">
+    <form id="login-form" class="login-card">
+      <div class="login-card__mono">DT.</div>
+      <span class="login-card__eyebrow">Chambers Management</span>
+      <h1 class="login-card__title">Admin Portal</h1>
+      <p class="login-card__sub">Adv. Divya Toksiya — Edit profile details, certificates, Lok Adalat &amp; marriage galleries.</p>
+
+      <div id="email-field" class="field" hidden>
+        <label for="login-email" class="field__label">Admin Email</label>
+        <input id="login-email" type="email" class="input" placeholder="divyatoksiya18@gmail.com" autocomplete="email" />
+      </div>
+
+      <div class="field">
+        <label id="login-secret-label" for="login-passcode" class="field__label">Admin Passcode</label>
+        <input id="login-passcode" type="password" class="input" placeholder="Enter passcode" autocomplete="current-password" required />
+      </div>
+
+      <p id="login-mode-note" class="card__hint" style="color:rgba(226,232,240,0.6);"></p>
+
+      <p id="login-error" class="login-error" role="alert"></p>
+
+      <button type="submit" class="btn btn-gold btn--full">Unlock Portal</button>
+      <a href="/" class="login-back">&larr; Back to Live Website</a>
+    </form>
+  </div>
+
+  <!-- ================================================================
+       ADMIN SHELL (shown after login)
+       ================================================================ -->
+  <div id="admin-app" class="admin-app" hidden>
+
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__mono">DT.</span>
+        <div>
+          <div class="sidebar__name">Admin Portal</div>
+          <div class="sidebar__sub">Adv. Divya Toksiya</div>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Admin sections">
+        <button type="button" class="nav-tab nav-tab--inbox" data-tab="inbox">
+          <span>Enquiry Inbox</span>
+          <span id="inbox-badge" class="inbox-badge" hidden>0</span>
+        </button>
+        <button type="button" class="nav-tab is-active" data-tab="profile">Profile &amp; Hero</button>
+        <button type="button" class="nav-tab" data-tab="about">About &amp; Skills</button>
+        <button type="button" class="nav-tab" data-tab="lokadalat">Lok Adalat Gallery</button>
+        <button type="button" class="nav-tab" data-tab="marriages">Marriages Gallery</button>
+        <button type="button" class="nav-tab" data-tab="chronicle">Professional Experience</button>
+        <button type="button" class="nav-tab" data-tab="practice">Practice Areas</button>
+        <button type="button" class="nav-tab" data-tab="credentials">Licenses &amp; Degrees</button>
+        <button type="button" class="nav-tab" data-tab="contact">Contact &amp; Settings</button>
+      </nav>
+
+      <div class="sidebar__foot">
+        <button id="logout-btn" type="button" class="btn btn-ghost btn--full">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <h2 id="tab-heading" class="topbar__title">Profile &amp; Hero</h2>
+          <span id="mode-badge" class="mode-badge" hidden>Cloud · Supabase</span>
+          <span id="dirty-badge" class="dirty-badge" hidden>Unsaved changes</span>
+        </div>
+        <div class="topbar__actions">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View Live Site</a>
+          <button id="save-btn" type="button" class="btn btn-gold">Save &amp; Publish</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="tab-panel"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./data.js"></script>
+  <script src="./admin.js"></script>
+</body>
+
+</html>
