@@ -825,6 +825,28 @@
     document.getElementById("footer-disclaimer-btn")?.addEventListener("click", openDisclaimerModal);
     document.getElementById("floating-wa-btn")?.addEventListener("click", () => openWhatsAppModal());
 
+    // Dismissible floating WhatsApp greeting bubble
+    const waBubble = document.getElementById("wa-prompt-bubble");
+    if (waBubble) {
+      try {
+        if (sessionStorage.getItem("dt_wa_bubble_closed") === "1") {
+          waBubble.hidden = true;
+        }
+      } catch (_) {}
+
+      document.getElementById("wa-prompt-open")?.addEventListener("click", () => {
+        openWhatsAppModal();
+      });
+
+      document.getElementById("wa-prompt-close")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        waBubble.hidden = true;
+        try {
+          sessionStorage.setItem("dt_wa_bubble_closed", "1");
+        } catch (_) {}
+      });
+    }
+
     const waModal = document.getElementById("whatsapp-modal");
     waModal?.querySelectorAll(".wa-topic").forEach((btn) => {
       btn.addEventListener("click", () => {

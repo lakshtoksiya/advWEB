@@ -7928,3 +7928,88 @@ html.is-single-route[data-active-section="credentials"] .single-route-back:hover
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
 }
+
+
+/* =================================================================
+   FLOATING WHATSAPP GREETING BUBBLE (Above WhatsApp Button)
+   ================================================================= */
+
+.wa-prompt-bubble {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px 9px 16px;
+  background: #ffffff;
+  border: 1px solid rgba(23, 23, 22, 0.12);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(10, 10, 11, 0.14);
+  white-space: nowrap;
+  z-index: 95;
+  animation: waBubbleIn 0.45s var(--ease-soft) both;
+}
+
+.wa-prompt-bubble[hidden] {
+  display: none !important;
+}
+
+@keyframes waBubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wa-prompt-bubble__text {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: #242320;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+}
+
+.wa-prompt-bubble__text:hover {
+  color: #169c46;
+}
+
+.wa-prompt-bubble__close {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  font-size: 17px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wa-prompt-bubble__close:hover {
+  background: rgba(10, 10, 11, 0.06);
+  color: #0f0f0f;
+}
+
+@media (max-width: 520px) {
+  .wa-prompt-bubble {
+    padding: 8px 10px 8px 13px;
+    max-width: calc(100vw - 32px);
+  }
+  .wa-prompt-bubble__text {
+    font-size: 12px;
+  }
+}
